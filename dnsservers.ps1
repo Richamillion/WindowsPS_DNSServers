@@ -1,3 +1,6 @@
+# WindowsPS_DNSServers - Copyright (C) 2025 Richamillion (https://github.com/Richamillion)
+# Licensed under the GNU General Public License v3.0. Keep this notice when you share or change this file.
+
 # Define target OU and DNS settings
 $TargetOU = "OU=servers,DC=richamillion,DC=com" # Filter by AD server/workstation OU
 $DNS1 = "192.168.1.10" # Your dns server/relay in location 1
