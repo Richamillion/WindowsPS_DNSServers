@@ -7,7 +7,7 @@ $DNS1 = "192.168.1.10" # Your dns server/relay in location 1
 $DNS2 = "192.168.2.10" # Your dns server/relay in location 2
 $LOCATION1 = @($DNS1, $DNS2) # Primary/secondary dns server order based on location 1
 $LOCATION2 = @($DNS2, $DNS1) # Primary/secondary dns server order based on location 2
-$ExcludedServers = @("dnsserver1,dnsserver2,dc1,dc2") # Exclude domain controllers and any dns servers you already have set the way you want
+$ExcludedServers = @("dnsserver1", "dnsserver2", "dc1", "dc2") # Exclude domain controllers and any dns servers you already have set the way you want (one name per item)
 
 # Grab all servers/workstations in the target OU and filter by OS excluding server you don't want to change
 $Servers = Get-ADComputer -SearchBase $TargetOU -Filter * -Properties OperatingSystem | Where-Object {
@@ -49,6 +49,6 @@ foreach ($Server in $Servers) {
             }
         }
     } catch {
-        Write-Error "Error connecting to $ComputerName"
+        Write-Error "Error connecting to ${ComputerName}: $_"
     }
 }
