@@ -22,7 +22,7 @@ foreach ($Server in $Servers) {
 
     try {
         # Get all enabled network adapters
-        $Adapters = Get-CimInstance -ClassName Win32_NetworkAdapterConfiguration -ComputerName $ComputerName | Where-Object { $_.IPEnabled }
+        $Adapters = Get-CimInstance -ClassName Win32_NetworkAdapterConfiguration -ComputerName $ComputerName -ErrorAction Stop | Where-Object { $_.IPEnabled }
 
         foreach ($Adapter in $Adapters) {
             # Decide DNS order based on IP prefix
